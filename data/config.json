@@ -1,0 +1,14 @@
+[
+    {
+        "key": "X-BPJS-Key",
+        "value": "bPjsRahasia123"
+    },
+    {
+        "key": "X-BPJS-Token",
+        "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
+    },
+    {
+        "key": "Content-Type",
+        "value": "application/json"
+    }
+]
