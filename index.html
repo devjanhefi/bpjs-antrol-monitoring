@@ -8,6 +8,86 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
     <link rel="stylesheet" href="assets/css/style.css">
 </head>
+
+<div id="modalPush" class="modal-push">
+
+    <div class="modal-content-push">
+
+        <h3>Push Antrol</h3>
+
+        <div class="info-row">
+            <b>No Rawat</b>
+            <span id="modalNoRawat"></span>
+        </div>
+
+        <div class="info-row">
+            <b>No Booking</b>
+            <span id="modalNoBooking"></span>
+        </div>
+
+        <hr>
+
+        <label>Task ID</label>
+        <select id="taskIdSelect">
+
+            <option value="3">Task 3</option>
+            <option value="4">Task 4</option>
+            <option value="5">Task 5</option>
+            <option value="6">Task 6</option>
+            <option value="7">Task 7</option>
+
+        </select>
+
+        <br><br>
+
+        <label>Jam</label>
+        <input id="jam" size="2" maxlength="2" class="time-input">
+        :
+        <input id="menit" size="2" maxlength="2" class="time-input">
+        :
+        <input id="detik" size="2" maxlength="2" class="time-input">
+
+        <br><br>
+
+        <button id="btnGenerate" class="btn-generate">
+            Generate JSON
+        </button>
+
+        <br><br>
+
+        <textarea
+            id="payloadJson"
+            rows="8"
+            style="width:100%;">
+        </textarea>
+
+        <h4>Response BPJS</h4>
+
+        <textarea
+            id="responseArea"
+            rows="5"
+            readonly>
+        </textarea>
+
+        <div class="modal-actions">
+
+            <button id="btnCloseModal" class="btn-close">
+                Tutup
+            </button>
+
+            <button
+                id="btnSendAntrol"
+                class="btn-send"
+                disabled>
+                Send Antrol
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
 <body>
 
     <!-- ===== APP ===== -->
@@ -84,13 +164,16 @@
                         <thead>
                             <tr>
                                 <th>NO RAWAT</th>
-                                <!-- <th>TASK 1</th>
-                                <th>TASK 2</th> -->
+                                <th>POLI</th>
+                                <th>DOKTER</th>
+                                <th>REG</th>
+                                <th>SOAPIE</th>
                                 <th>TASK 3</th>
                                 <th>TASK 4</th>
                                 <th>TASK 5</th>
                                 <th>TASK 6</th>
                                 <th>TASK 7</th>
+                                <th>STATUS</th>
                                 <th style="text-align:center;">AKSI</th>
                             </tr>
                         </thead>
@@ -103,6 +186,7 @@
                 <div style="margin-top:14px; font-size:13px; color:#7b9f7b; display:flex; gap:20px; flex-wrap:wrap;">
                     <span><i class="fas fa-circle" style="color:#2b6b3a; font-size:10px;"></i> Data terakhir diperbarui: <span id="lastUpdate">baru saja</span></span>
                     <span><i class="fas fa-info-circle"></i> Tampilkan <span id="rowCount">0</span> data</span>
+                    <span><i class="fas"></i> @rbjanhefi </span>
                 </div>
             </section>
 

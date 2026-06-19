@@ -3,11 +3,11 @@
 header('Content-Type: application/json');
 
 $conn = new mysqli(
-    "HOST",
-    "USER",
+    "IP SERVER",
+    "NAMA USER",
     "PASSWORD",
-    "sik",
-    3306
+    "NAMA DATABASE",
+    "PORT""
 );
 
 $tglAwal = $_GET['awal'] ?? date('Y-m-d');
@@ -19,6 +19,9 @@ SELECT
     j.nobooking,
     p.nm_poli,
     d.nm_dokter,
+    r.jam_reg,
+    pr.jam_soapie,
+    r.tgl_registrasi,
     t.taskid,
     t.waktu
 FROM referensi_mobilejkn_bpjs_taskid t
@@ -34,6 +37,18 @@ LEFT JOIN poliklinik p
 
 LEFT JOIN dokter d
     ON r.kd_dokter = d.kd_dokter
+
+LEFT JOIN referensi_mobilejkn_bpjs_batal b
+    ON t.no_rawat = b.no_rawat_batal
+
+LEFT JOIN (
+    SELECT
+        no_rawat,
+        MIN(jam_rawat) AS jam_soapie
+    FROM pemeriksaan_ralan
+    GROUP BY no_rawat
+) pr
+ON t.no_rawat = pr.no_rawat
 
 WHERE DATE(t.waktu)
 BETWEEN '$tglAwal'
@@ -65,7 +80,11 @@ while($row = $result->fetch_assoc()) {
             "task4" => "---",
             "task5" => "---",
             "task6" => "---",
-            "task7" => "---"
+            "task7" => "---",
+            "jamReg" => $row['jam_reg'] ?? '',
+            "jamSoapie" => $row['jam_soapie'] ?? '',
+            "tglPeriksa" => $row['tgl_registrasi'] ?? '',
+            "isBatal" => !empty($row['no_rawat_batal'])
         ];
     }
 

@@ -1,10 +1,10 @@
 <?php
 
-$host = "HOST";
-$port = "3306";
+$host = "IP SERVER";
+$port = "PORT";
 $user = "USER";
 $pass = "PASSWORD";
-$db   = "sik";
+$db   = "NAMA DATABASE";
 
 $conn = new mysqli(
     $host,
